@@ -15,6 +15,7 @@ const BASE_NAV_ITEMS = [
   { to: '/proprietor/timetable', label: 'Timetable', icon: '▦' },
   { to: '/proprietor/exam-timetable', label: 'Exam Timetable', icon: '▤' },
   { to: '/proprietor/results-export', label: 'Results Export', icon: '⬇' },
+  { to: '/proprietor/report-comments', label: 'Report Remarks', icon: '✎' },
   { to: '/proprietor/announcements', label: 'Announcements', icon: '📣' },
   { to: '/proprietor/school-health', label: 'School Health', icon: '♡' },
   { to: '/proprietor/billing', label: 'Billing', icon: '💳' },

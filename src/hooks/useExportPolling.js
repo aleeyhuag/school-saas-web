@@ -27,8 +27,12 @@ export function useExportPolling(requestFn) {
     queryFn: () => exportsApi.getExport(exportId),
     enabled: !!exportId,
     refetchInterval: (query) => {
-      const status = query.state.data?.status;
-      return status === 'completed' || status === 'failed' ? false : 4000;
+      const data = query.state.data;
+      const status = data?.status;
+      if (status === 'completed' || status === 'failed') return false;
+      // A class report-card bundle is built a few students per check, so ask
+      // again right away to keep it moving; other exports wait for the server.
+      return data?.params?.chunked ? 1000 : 4000;
     },
   });
 

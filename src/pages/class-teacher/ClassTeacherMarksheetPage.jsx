@@ -113,7 +113,10 @@ export default function ClassTeacherMarksheetPage() {
     switch (bulkExport.status) {
       case 'requesting': return 'Requesting…';
       case 'queued': return 'Queued…';
-      case 'processing': return 'Building ZIP…';
+      case 'processing': {
+        const progress = bulkExport.export?.params;
+        return progress?.total ? `Building… ${progress.done ?? 0} of ${progress.total}` : 'Building ZIP…';
+      }
       default: return '↓ All Report Cards (PDF)';
     }
   }

@@ -47,6 +47,7 @@ const ExamTimetablePage = lazy(() => import('./pages/exam-officer/ExamTimetableP
 const TimetableViewPage = lazy(() => import('./pages/shared/TimetableViewPage'));
 const ExamTimetableViewPage = lazy(() => import('./pages/shared/ExamTimetableViewPage'));
 const ResultsExportPage = lazy(() => import('./pages/shared/ResultsExportPage'));
+const ReportCommentsPage = lazy(() => import('./pages/shared/ReportCommentsPage'));
 const AnnouncementsPage = lazy(() => import('./pages/shared/AnnouncementsPage'));
 const AuditLogsPage = lazy(() => import('./pages/shared/AuditLogsPage'));
 const AccountSettingsPage = lazy(() => import('./pages/shared/AccountSettingsPage'));
@@ -153,6 +154,7 @@ export default function App() {
           <Route path="timetable" element={<Page><TimetableViewPage /></Page>} />
           <Route path="exam-timetable" element={<Page><ExamTimetableViewPage /></Page>} />
           <Route path="results-export" element={<Page><ResultsExportPage /></Page>} />
+          <Route path="report-comments" element={<Page><ReportCommentsPage /></Page>} />
           <Route path="announcements" element={<Page><AnnouncementsPage /></Page>} />
           <Route path="school-health" element={<Page><SchoolHealthPage /></Page>} />
           <Route path="billing" element={<Page><BillingPage /></Page>} />
@@ -183,6 +185,7 @@ export default function App() {
           <Route path="timetable" element={<Page><ClassTimetablePage /></Page>} />
           <Route path="exam-timetable" element={<Page><ExamTimetableViewPage /></Page>} />
           <Route path="results-export" element={<Page><ResultsExportPage /></Page>} />
+          <Route path="report-comments" element={<Page><ReportCommentsPage /></Page>} />
           <Route path="announcements" element={<Page><AnnouncementsPage /></Page>} />
           <Route path="school-health" element={<Page><SchoolHealthPage /></Page>} />
           <Route path="billing" element={<Page><BillingPage /></Page>} />
