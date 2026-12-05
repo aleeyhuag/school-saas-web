@@ -13,8 +13,11 @@ import api from '../api/client';
  * one; callers should catch and read `err.response.data` after
  * converting it back to text/JSON if they want the server's message.
  */
-export async function downloadFile(url, { params, filename } = {}) {
-  const response = await api.get(url, { params, responseType: 'blob' });
+export async function downloadFile(url, { params, filename, timeout } = {}) {
+  // A file the server builds on demand (a school-wide spreadsheet, for example) can
+  // take much longer than the app's usual 15-second request limit, so callers can
+  // ask for more time.
+  const response = await api.get(url, { params, responseType: 'blob', ...(timeout ? { timeout } : {}) });
 
   const contentDisposition = response.headers['content-disposition'];
   const serverFilename = contentDisposition?.match(/filename="?([^"]+)"?/)?.[1];
@@ -35,6 +38,12 @@ export async function downloadFile(url, { params, filename } = {}) {
  * validation message can actually be shown to the user.
  */
 export async function readBlobError(err) {
+  if (!err.response) {
+    return err.code === 'ECONNABORTED'
+      ? 'The file took too long to prepare. Try one class at a time, or try again in a moment.'
+      : 'Could not reach the server. Check your internet connection and try again.';
+  }
+
   const data = err.response?.data;
   if (!(data instanceof Blob)) {
     return err.response?.data?.message ?? 'Something went wrong.';

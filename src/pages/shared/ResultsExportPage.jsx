@@ -116,7 +116,7 @@ export default function ResultsExportPage() {
           {error && <p className="text-sm text-danger mt-3">{error}</p>}
 
           <Button className="mt-4" onClick={handleDownload} disabled={!canDownload || isDownloading}>
-            {isDownloading ? 'Preparing spreadsheet…' : '↓ Download Results (.xlsx)'}
+            {isDownloading ? (scope === 'school' ? 'Preparing spreadsheet… this can take a minute' : 'Preparing spreadsheet…') : '↓ Download Results (.xlsx)'}
           </Button>
         </Card>
       </div>

@@ -25,4 +25,6 @@ export const downloadResultsExport = ({ scope, schoolClassId, termId }, filename
   downloadFile('/results/export', {
     params: { scope, school_class_id: schoolClassId, term_id: termId },
     filename,
+    // The whole-school workbook is built on the server and can take a while.
+    timeout: 180_000,
   });
