@@ -19,6 +19,10 @@ export async function downloadReportCard(studentId, termId) {
 export const downloadClassReportCards = (schoolClassId, termId, filename = 'class-report-cards.zip') =>
   downloadFile(`/classes/${schoolClassId}/report-cards/export`, { params: { term_id: termId }, filename });
 
+// Printable class broadsheet (landscape PDF): every student by every subject, with totals and position.
+export const downloadBroadsheet = (schoolClassId, termId, filename = 'class-broadsheet.pdf') =>
+  downloadFile(`/classes/${schoolClassId}/broadsheet`, { params: { term_id: termId }, filename, timeout: 120_000 });
+
 // ---- Admin Results Export (xlsx) ----
 
 export const downloadResultsExport = ({ scope, schoolClassId, termId }, filename = 'results-export.xlsx') =>

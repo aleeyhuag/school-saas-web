@@ -66,6 +66,20 @@ export default function ResultsExportPage() {
 
   const canDownload = !!termId && (scope === 'school' || !!schoolClassId);
 
+  // Patch 13: the one-page printable broadsheet for a single class.
+  const [isPrintingSheet, setIsPrintingSheet] = useState(false);
+  async function handleBroadsheet() {
+    setIsPrintingSheet(true);
+    setError(null);
+    try {
+      await reportsApi.downloadBroadsheet(schoolClassId, termId);
+    } catch (err) {
+      setError(await readBlobError(err));
+    } finally {
+      setIsPrintingSheet(false);
+    }
+  }
+
   return (
     <>
       <PageHeader
@@ -118,6 +132,12 @@ export default function ResultsExportPage() {
           <Button className="mt-4" onClick={handleDownload} disabled={!canDownload || isDownloading}>
             {isDownloading ? (scope === 'school' ? 'Preparing spreadsheet… this can take a minute' : 'Preparing spreadsheet…') : '↓ Download Results (.xlsx)'}
           </Button>
+
+          {scope === 'class' && (
+            <Button className="mt-4 ml-0 sm:ml-3" variant="secondary" onClick={handleBroadsheet} disabled={!canDownload || isPrintingSheet}>
+              {isPrintingSheet ? 'Preparing broadsheet…' : '🖨 Printable Broadsheet (PDF)'}
+            </Button>
+          )}
         </Card>
       </div>
     </>

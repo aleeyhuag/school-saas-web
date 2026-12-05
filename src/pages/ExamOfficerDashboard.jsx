@@ -8,6 +8,8 @@ const BASE_NAV_ITEMS = [
   { to: '/exam-officer/exam-timetable', label: 'Exam Timetable', icon: '▤' },
   { to: '/exam-officer/cbt', label: 'CBT Exams', icon: '📝' },
   { to: '/exam-officer/results-export', label: 'Results Export', icon: '⬇' },
+  { to: '/exam-officer/skills-behaviour', label: 'Skills & Behaviour', icon: '★' },
+  { to: '/exam-officer/report-card-style', label: 'Report Card Style', icon: '▣' },
   { to: '/exam-officer/announcements', label: 'Announcements', icon: '📣' },
   { to: '/exam-officer/settings', label: 'Account', icon: '⚙' },
 ];

@@ -48,6 +48,8 @@ const TimetableViewPage = lazy(() => import('./pages/shared/TimetableViewPage'))
 const ExamTimetableViewPage = lazy(() => import('./pages/shared/ExamTimetableViewPage'));
 const ResultsExportPage = lazy(() => import('./pages/shared/ResultsExportPage'));
 const ReportCommentsPage = lazy(() => import('./pages/shared/ReportCommentsPage'));
+const ReportCardSettingsPage = lazy(() => import('./pages/shared/ReportCardSettingsPage'));
+const SkillsBehaviourPage = lazy(() => import('./pages/shared/SkillsBehaviourPage'));
 const AnnouncementsPage = lazy(() => import('./pages/shared/AnnouncementsPage'));
 const AuditLogsPage = lazy(() => import('./pages/shared/AuditLogsPage'));
 const AccountSettingsPage = lazy(() => import('./pages/shared/AccountSettingsPage'));
@@ -155,6 +157,8 @@ export default function App() {
           <Route path="exam-timetable" element={<Page><ExamTimetableViewPage /></Page>} />
           <Route path="results-export" element={<Page><ResultsExportPage /></Page>} />
           <Route path="report-comments" element={<Page><ReportCommentsPage /></Page>} />
+          <Route path="report-card-style" element={<Page><ReportCardSettingsPage /></Page>} />
+          <Route path="skills-behaviour" element={<Page><SkillsBehaviourPage /></Page>} />
           <Route path="announcements" element={<Page><AnnouncementsPage /></Page>} />
           <Route path="school-health" element={<Page><SchoolHealthPage /></Page>} />
           <Route path="billing" element={<Page><BillingPage /></Page>} />
@@ -186,6 +190,8 @@ export default function App() {
           <Route path="exam-timetable" element={<Page><ExamTimetableViewPage /></Page>} />
           <Route path="results-export" element={<Page><ResultsExportPage /></Page>} />
           <Route path="report-comments" element={<Page><ReportCommentsPage /></Page>} />
+          <Route path="report-card-style" element={<Page><ReportCardSettingsPage /></Page>} />
+          <Route path="skills-behaviour" element={<Page><SkillsBehaviourPage /></Page>} />
           <Route path="announcements" element={<Page><AnnouncementsPage /></Page>} />
           <Route path="school-health" element={<Page><SchoolHealthPage /></Page>} />
           <Route path="billing" element={<Page><BillingPage /></Page>} />
@@ -212,6 +218,8 @@ export default function App() {
           <Route path="exam-timetable" element={<Page><ExamTimetablePage /></Page>} />
           <Route path="cbt" element={<Page><CbtManagementPage /></Page>} />
           <Route path="results-export" element={<Page><ResultsExportPage /></Page>} />
+          <Route path="report-card-style" element={<Page><ReportCardSettingsPage /></Page>} />
+          <Route path="skills-behaviour" element={<Page><SkillsBehaviourPage /></Page>} />
           <Route path="announcements" element={<Page><AnnouncementsPage /></Page>} />
           <Route path="my-class" element={<Page><MyClassPage /></Page>} />
         </Route>
@@ -244,6 +252,7 @@ export default function App() {
           <Route path="attendance" element={<Page><ClassTeacherAttendancePage /></Page>} />
           <Route path="my-class" element={<Page><MyClassPage /></Page>} />
           <Route path="marksheet" element={<Page><ClassTeacherMarksheetPage /></Page>} />
+          <Route path="skills-behaviour" element={<Page><SkillsBehaviourPage /></Page>} />
           <Route path="scores" element={<Page><ScoreEntryPage /></Page>} />
           <Route path="cbt" element={<Page><CbtManagementPage /></Page>} />
           <Route path="settings" element={<Page><BursarSettingsPage /></Page>} />

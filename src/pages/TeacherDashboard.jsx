@@ -21,6 +21,7 @@ export default function TeacherDashboard() {
       { to: '/teaching/my-class', label: 'My Class', icon: '☺', end: true },
       { to: '/teaching/attendance', label: 'Attendance', icon: '☑' },
       { to: '/teaching/marksheet', label: 'Marksheet & Publishing', icon: '▤' },
+      { to: '/teaching/skills-behaviour', label: 'Skills & Behaviour', icon: '★' },
     ] : []),
     ...(hasSubjectDuties ? [{ to: '/teaching/scores', label: 'Score Entry', icon: '✎' }] : []),
     { to: '/teaching/cbt', label: 'CBT Exams', icon: '📝' },

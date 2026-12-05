@@ -17,6 +17,8 @@ const BASE_NAV_ITEMS = [
   { to: '/principal/exam-timetable', label: 'Exam Timetable', icon: '▤' },
   { to: '/principal/results-export', label: 'Results Export', icon: '⬇' },
   { to: '/principal/report-comments', label: 'Report Remarks', icon: '✎' },
+  { to: '/principal/skills-behaviour', label: 'Skills & Behaviour', icon: '★' },
+  { to: '/principal/report-card-style', label: 'Report Card Style', icon: '▣' },
   { to: '/principal/announcements', label: 'Announcements', icon: '📣' },
   { to: '/principal/school-health', label: 'School Health', icon: '♡' },
   { to: '/principal/billing', label: 'Billing', icon: '💳' },
