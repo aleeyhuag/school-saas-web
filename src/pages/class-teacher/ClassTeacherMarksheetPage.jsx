@@ -14,6 +14,18 @@ import Badge from '../../components/ui/Badge';
 import Modal from '../../components/ui/Modal';
 import { Select } from '../../components/ui/FormFields';
 
+// A request that got no answer at all (timeout, dropped connection) may still have gone
+// through on the server, so say that instead of a flat "failed" — the page then re-checks
+// the real publish status rather than leaving the teacher guessing.
+function actionErrorText(err, fallback) {
+  const serverMessage = err.response?.data?.message;
+  if (serverMessage) return serverMessage;
+  if (!err.response) {
+    return 'The server took too long to answer, so we could not confirm it. The page is re-checking the status now — if it still shows the old state, try again.';
+  }
+  return fallback;
+}
+
 export default function ClassTeacherMarksheetPage() {
   const queryClient = useQueryClient();
 
@@ -63,13 +75,24 @@ export default function ClassTeacherMarksheetPage() {
   // yet, or was never synced to this class (Classes & Subjects page).
   const [viewSubjectId, setViewSubjectId] = useState('');
 
+  // After a failed or unanswered action, ask the server what the real state is
+  // (twice when there was no answer at all, since a slow request may finish a few seconds later).
+  function recheckStatus(err) {
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ['approval-status', schoolClassId, termId] });
+    refresh();
+    if (!err.response) setTimeout(refresh, 5000);
+  }
+
   const approveMutation = useMutation({
     mutationFn: () => resultsApi.approveClassResults(schoolClassId, termId),
     onSuccess: (data) => {
       setActionMessage({ tone: 'success', text: data.message });
       queryClient.invalidateQueries({ queryKey: ['approval-status', schoolClassId, termId] });
     },
-    onError: (err) => setActionMessage({ tone: 'danger', text: err.response?.data?.message ?? 'Could not approve.' }),
+    onError: (err) => {
+      setActionMessage({ tone: 'danger', text: actionErrorText(err, 'Could not approve.') });
+      recheckStatus(err);
+    },
   });
 
   const revokeMutation = useMutation({
@@ -78,7 +101,10 @@ export default function ClassTeacherMarksheetPage() {
       setActionMessage({ tone: 'success', text: data.message });
       queryClient.invalidateQueries({ queryKey: ['approval-status', schoolClassId, termId] });
     },
-    onError: (err) => setActionMessage({ tone: 'danger', text: err.response?.data?.message ?? 'Could not unpublish.' }),
+    onError: (err) => {
+      setActionMessage({ tone: 'danger', text: actionErrorText(err, 'Could not unpublish.') });
+      recheckStatus(err);
+    },
   });
 
   const [showPermanentModal, setShowPermanentModal] = useState(false);
@@ -91,7 +117,8 @@ export default function ClassTeacherMarksheetPage() {
     },
     onError: (err) => {
       setShowPermanentModal(false);
-      setActionMessage({ tone: 'danger', text: err.response?.data?.message ?? 'Could not publish permanently.' });
+      setActionMessage({ tone: 'danger', text: actionErrorText(err, 'Could not publish permanently.') });
+      recheckStatus(err);
     },
   });
 

@@ -16,10 +16,10 @@ export const getApprovalStatus = (schoolClassId, termId) =>
   api.get(`/classes/${schoolClassId}/term-result/approval-status`, { params: { term_id: termId } }).then((r) => r.data);
 
 export const approveClassResults = (schoolClassId, termId) =>
-  api.post(`/classes/${schoolClassId}/term-result/approve`, { term_id: termId }).then((r) => r.data);
+  api.post(`/classes/${schoolClassId}/term-result/approve`, { term_id: termId }, { timeout: 45_000 }).then((r) => r.data);
 
 export const revokeClassResults = (schoolClassId, termId) =>
-  api.post(`/classes/${schoolClassId}/term-result/revoke`, { term_id: termId }).then((r) => r.data);
+  api.post(`/classes/${schoolClassId}/term-result/revoke`, { term_id: termId }, { timeout: 45_000 }).then((r) => r.data);
 
 export const publishPermanently = (schoolClassId, termId) =>
   api.post(`/classes/${schoolClassId}/term-result/publish-permanently`, { term_id: termId }).then((r) => r.data);
