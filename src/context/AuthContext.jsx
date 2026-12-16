@@ -72,12 +72,13 @@ export function AuthProvider({ children }) {
   async function login(credentials) {
     const data = await authApi.login({ ...credentials, device_name: 'web' });
     localStorage.setItem('token', data.token);
-    setUser(data.user);
-    setRoles(data.roles ?? []);
-    setBillingLocked(Boolean(data.billing_locked));
-    const me = await authApi.fetchCurrentUser();
+    // The login response already carries everything /auth/me would return, so there is no second
+    // trip to the server (each trip costs ~1-2 s from here). Falls back to /auth/me only if an older
+    // API that does not include the school is answering.
+    const me = data.school !== undefined ? data : await authApi.fetchCurrentUser();
+    setUser(me.user ?? data.user);
     setSchool(me.school);
-    setRoles(me.roles ?? []);
+    setRoles(me.roles ?? data.roles ?? []);
     setBillingLocked(Boolean(me.billing_locked));
     setAccessibleSchools(me.accessible_schools ?? []);
     return data;
